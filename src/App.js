@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Landing from "./components/Landing";
+import ChatLodge from "./components/ChatLodge";
+import TrackComplaint from "./components/TrackComplaint";
+import ComplaintHistory from "./components/ComplaintHistory";
+import AdminDashboard from "./components/AdminDashboard";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <main className="container mx-auto px-4 py-6">
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/lodge" element={<ChatLodge />} />
+          <Route path="/track" element={<TrackComplaint />} />
+          <Route path="/history" element={<ComplaintHistory />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+        </Routes>
+      </main>
+    </Router>
   );
 }
-
-export default App;
